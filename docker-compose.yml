@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  # Laravel App Container (PHP 8.3 FPM)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mail_app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+    env_file:
+      - .env
+    networks:
+      - mail_network
+
+  # Nginx Web Server Container
+  webserver:
+    image: nginx:alpine
+    container_name: mail_webserver
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www
+      - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
+    depends_on:
+      - app
+    networks:
+      - mail_network
+
+  # MySQL Database Container
+  db:
+    image: mysql:8.0
+    container_name: mail_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-mail}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-secret}
+      MYSQL_USER: ${DB_USERNAME:-root}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    networks:
+      - mail_network
+
+  # Background Queue Worker (SendMailJob execution)
+  queue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mail_queue
+    restart: unless-stopped
+    command: php artisan queue:work --tries=3 --timeout=90
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+    env_file:
+      - .env
+    depends_on:
+      - app
+      - db
+    networks:
+      - mail_network
+
+networks:
+  mail_network:
+    driver: bridge
+
+volumes:
+  dbdata:
+    driver: local

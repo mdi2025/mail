@@ -53,6 +53,27 @@ In order to ensure that the Laravel community is welcoming to all, please review
 
 If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
+## Docker Quickstart 🐳
+
+Run the entire application (PHP 8.3 FPM, Nginx, MySQL 8.0, and Async Email Queue Worker) using Docker Compose:
+
+```bash
+# 1. Start all containers in background
+docker compose up -d --build
+
+# 2. Run Database Migrations inside container
+docker compose exec app php artisan migrate
+
+# 3. Access your application
+# Web App: http://localhost:8000
+```
+
+### Docker Services Container Overview:
+- `app`: PHP 8.3 FPM application server with `ext-imap`, `pdo_mysql`, and Composer.
+- `webserver`: Nginx web server exposing port `8000`.
+- `db`: MySQL 8.0 database container on port `3306`.
+- `queue`: Background Worker running `php artisan queue:work` for asynchronous email sending.
+
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
