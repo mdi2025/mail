@@ -39,8 +39,8 @@
         }
 
         :root {
-            --glass-bg: rgba(255, 255, 255, 0.8);
-            --glass-border: rgba(0, 0, 0, 0.05);
+            --glass-bg: #ffffff;
+            --glass-border: rgba(0, 0, 0, 0.08);
         }
 
         .dark {
@@ -88,10 +88,10 @@
 </head>
 
 <body
-    class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-200 antialiased font-sans transition-colors duration-500 min-h-screen flex items-center justify-center p-6 overflow-hidden">
+    class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-200 antialiased font-sans transition-colors duration-500 min-h-screen flex items-center justify-center p-6 overflow-hidden">
 
     <!-- Animated Background Blobs -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="fixed inset-0 overflow-hidden pointer-events-none hidden dark:block">
         <div
             class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-indigo-600/15 blur-[120px] rounded-full animate-blob">
         </div>
@@ -157,24 +157,23 @@
             <form method="POST" action="{{ route('login') }}" @submit="loading = true" class="space-y-4">
                 @csrf
                 <div class="space-y-1 group">
-                    <label for="email"
-                        class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest ml-4 group-focus-within:text-indigo-500 transition-colors">Email
-                        Address</label>
+                    <label for="username"
+                        class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest ml-4 group-focus-within:text-indigo-500 transition-colors">Username</label>
                     <div class="relative">
                         <div
                             class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
                                 stroke-linejoin="round">
-                                <rect width="20" height="16" x="2" y="4" rx="2" />
-                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
                             </svg>
                         </div>
-                        <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username"
+                        <input id="username" type="text" name="username" value="{{ old('username') }}" required autofocus autocomplete="username"
                             class="w-full pl-14 pr-6 py-3.5 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/5 rounded-[1.2rem] outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500/50 transition-all text-sm text-slate-900 dark:text-white font-medium placeholder-slate-400 dark:placeholder-slate-500"
-                            placeholder="john@nexus.io">
+                            placeholder="admin">
                     </div>
-                    <x-input-error :messages="$errors->get('email')" class="mt-2 text-rose-500 text-xs ml-4 font-semibold" />
+                    <x-input-error :messages="$errors->get('username')" class="mt-2 text-rose-500 text-xs ml-4 font-semibold" />
                 </div>
 
                 <div class="space-y-1 group">

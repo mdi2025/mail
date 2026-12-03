@@ -15,6 +15,15 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
+                        {{ __('Employees') }}
+                    </x-nav-link>
+                    <x-nav-link :href="url('/?view=emails')" :active="request('view') === 'emails' || request()->routeIs('assigned-emails.*')">
+                        {{ __('Add Email') }}
+                    </x-nav-link>
+                    <x-nav-link :href="url('/?view=hosts')" :active="request('view') === 'hosts' || request()->routeIs('mail-hosts.*')">
+                        {{ __('Mail Hosts') }}
+                    </x-nav-link>
                     <x-nav-link :href="route('templates.index')" :active="request()->routeIs('templates.*')">
                         {{ __('Templates') }}
                     </x-nav-link>

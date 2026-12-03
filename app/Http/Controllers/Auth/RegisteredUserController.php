@@ -32,13 +32,23 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'username' => ['nullable', 'string', 'alpha_dash', 'max:255', 'unique:'.User::class],
+            'email' => ['nullable', 'string', 'lowercase', 'email', 'max:255'],
+            'email_id' => ['nullable', 'exists:emails,id'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
+        $username = $request->username ?: strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $request->name));
+        $emailId = $request->email_id;
+        if (!$emailId && $request->filled('email')) {
+            $em = \App\Models\Email::firstOrCreate(['email' => strtolower(trim($request->email))], ['is_active' => true]);
+            $emailId = $em->id;
+        }
+
         $user = User::create([
             'name' => $request->name,
-            'email' => $request->email,
+            'username' => $username,
+            'email_id' => $emailId,
             'password' => Hash::make($request->password),
         ]);
 

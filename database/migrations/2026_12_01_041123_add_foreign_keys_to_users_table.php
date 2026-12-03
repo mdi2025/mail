@@ -11,9 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('mails', function (Blueprint $table) {
-            $table->string('sender_name')->nullable()->after('sender_email');
-            $table->string('receiver_name')->nullable()->after('receiver_email');
+        Schema::table('users', function (Blueprint $table) {
+            $table->foreign(['email_id'])->references(['id'])->on('emails')->onUpdate('no action')->onDelete('set null');
         });
     }
 
@@ -22,8 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('mails', function (Blueprint $table) {
-            $table->dropColumn(['sender_name', 'receiver_name']);
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropForeign('users_email_id_foreign');
         });
     }
 };

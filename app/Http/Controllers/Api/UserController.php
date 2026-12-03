@@ -31,6 +31,7 @@ class UserController extends Controller
     {
         $user = User::create([
             'name' => $request->name,
+            'username' => strtolower($request->username),
             'email' => $request->email,
             'password' => Hash::make($request->password),
         ]);
@@ -52,6 +53,7 @@ class UserController extends Controller
     public function update(UserUpdateRequest $request, User $user): JsonResponse
     {
         $user->name = $request->name;
+        $user->username = strtolower($request->username);
         $user->email = $request->email;
 
         if ($request->filled('password')) {

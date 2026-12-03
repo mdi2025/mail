@@ -14,8 +14,12 @@ return new class extends Migration
         Schema::create('mails', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('imap_uid')->nullable()->index();
+            $table->unsignedBigInteger('parent_id')->nullable()->index('mails_parent_id_foreign');
+            $table->unsignedBigInteger('thread_id')->nullable()->index();
             $table->string('sender_email');
+            $table->string('sender_name')->nullable();
             $table->string('receiver_email');
+            $table->string('receiver_name')->nullable();
             $table->string('subject')->nullable();
             $table->longText('body')->nullable();
             $table->json('attachments')->nullable();

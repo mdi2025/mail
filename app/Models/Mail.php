@@ -11,6 +11,8 @@ class Mail extends Model
 
     protected $fillable = [
         'imap_uid',
+        'parent_id',
+        'thread_id',
         'sender_email',
         'sender_name',
         'receiver_email',
@@ -28,4 +30,19 @@ class Mail extends Model
         'received_at' => 'datetime',
         'attachments' => 'array',
     ];
+
+    public function parent()
+    {
+        return $this->belongsTo(Mail::class, 'parent_id');
+    }
+
+    public function replies()
+    {
+        return $this->hasMany(Mail::class, 'parent_id');
+    }
+
+    public function threadMails()
+    {
+        return $this->hasMany(Mail::class, 'thread_id', 'thread_id');
+    }
 }

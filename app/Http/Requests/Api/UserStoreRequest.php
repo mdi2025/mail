@@ -15,7 +15,8 @@ class UserStoreRequest extends BaseApiRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'username' => ['required', 'string', 'alpha_dash', 'max:255', 'unique:users'],
+            'email_id' => ['nullable', 'exists:emails,id'],
             'password' => ['required', 'confirmed', Password::defaults()],
         ];
     }

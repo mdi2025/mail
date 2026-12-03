@@ -3,10 +3,9 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 
-return new class extends Migration {
+return new class extends Migration
+{
     /**
      * Run the migrations.
      */
@@ -15,23 +14,15 @@ return new class extends Migration {
         Schema::create('users', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name');
-            $table->string('email')->unique();
+            $table->string('username')->nullable()->unique();
             $table->timestamp('email_verified_at')->nullable();
+            $table->boolean('is_deleted')->default(false);
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();
+            $table->softDeletes();
+            $table->unsignedBigInteger('email_id')->nullable()->index('users_email_id_foreign');
         });
-
-        DB::table('users')->insert([
-            'id' => 1,
-            'name' => 'Admin User',
-            'email' => 'admin@nexus.com',
-            'email_verified_at' => null,
-            'password' => Hash::make('admin'),
-            'remember_token' => null,
-            'created_at' => '2026-07-14 09:59:10',
-            'updated_at' => '2026-07-14 09:59:10',
-        ]);
     }
 
     /**

@@ -12,6 +12,8 @@ class MailStoreRequest extends BaseApiRequest
     public function rules(): array
     {
         return [
+            'sender_email' => ['nullable', 'string', 'email', 'max:255'],
+            'parent_id' => ['nullable', 'exists:mails,id'],
             'receiver_email' => ['required', 'string', 'email', 'max:255'],
             'subject' => ['nullable', 'string', 'max:255'],
             'body' => ['nullable', 'string'],

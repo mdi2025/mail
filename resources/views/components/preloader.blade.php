@@ -8,7 +8,7 @@
 
 <!-- Preloader Overlay -->
 <div x-show="!isPageLoaded"
-    class="preloader-overlay fixed inset-0 z-[200] bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center transition-all duration-700"
+    class="preloader-overlay fixed inset-0 z-[200] bg-white dark:bg-slate-950 flex flex-col items-center justify-center transition-all duration-700"
     x-transition:leave="opacity-0 blur-3xl scale-125">
     <div class="relative items-center justify-center flex flex-col">
         <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-2xl shadow-indigo-500/30 animate-pulse">
